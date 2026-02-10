@@ -1,0 +1,62 @@
+# Configuration de la station au sol
+# IMPORTANT: Modifiez ces valeurs avec vos coordonnées GPS précises
+location:
+  latitude: 48.8566    # Latitude en degrés décimaux (exemple: Paris)
+  longitude: 2.3522    # Longitude en degrés décimaux
+  altitude: 35         # Altitude en mètres au-dessus du niveau de la mer
+
+# Configuration du SDR (Smart5 ou compatible RTL-SDR)
+sdr:
+  device: "smart5"
+  sample_rate: 2400000  # 2.4 MHz (standard pour APT)
+  gain: 49.6            # Gain en dB (ajuster selon votre environnement)
+  ppm_error: 0          # Correction de fréquence (à calibrer)
+  device_index: 0       # Index du device si plusieurs SDR connectés
+
+# Satellites météo à surveiller
+satellites:
+  - name: "NOAA-15"
+    frequency: 137620000    # 137.620 MHz
+    mode: "APT"
+    enabled: true
+    
+  - name: "NOAA-18"
+    frequency: 137912500    # 137.9125 MHz
+    mode: "APT"
+    enabled: true
+    
+  - name: "NOAA-19"
+    frequency: 137100000    # 137.100 MHz
+    mode: "APT"
+    enabled: true
+
+# Paramètres de réception
+reception:
+  min_elevation: 25        # Élévation minimale en degrés pour considérer un passage
+  lookahead_hours: 48      # Calculer les passages pour les X prochaines heures
+  auto_gain: false         # Gain automatique (false = utiliser la valeur fixe)
+  record_margin: 30        # Marge en secondes avant/après le passage
+
+# Décodage
+decoding:
+  auto_decode: true        # Décoder automatiquement après réception
+  keep_audio: true         # Conserver les fichiers audio WAV
+  image_enhancements: true # Améliorer les images (contraste, etc.)
+
+# Chemins de sortie
+output:
+  images_dir: "./received_images"
+  audio_dir: "./received_audio"
+  logs_dir: "./logs"
+
+# TLE (Two-Line Elements) - Données orbitales
+tle:
+  update_interval: 86400   # Mettre à jour toutes les 24h (en secondes)
+  source: "https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=tle"
+  cache_dir: "./tle_data"
+
+# Logging
+logging:
+  level: "INFO"            # DEBUG, INFO, WARNING, ERROR
+  console: true            # Afficher dans la console
+  file: true               # Sauvegarder dans un fichier
